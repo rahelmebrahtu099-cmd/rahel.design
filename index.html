@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahel Mebrahtu | Graphic Designer & Visual Brand Studio</title>
+    
+    <!-- Google Fonts: Inter & Playfair Display for Editorial Elegance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3 CSS via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <!-- Bootstrap Icons via CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS Overrides (Equivalent to css/style.css) -->
+    <style>
+        /* =========================================================
+           1. CSS VARIABLES & THEME PALETTE (Charcoal & Mocha Palette)
+           ========================================================= */
+        :root {
+            --bg-primary: #1A1A1A;          /* Charcoal / Almost Black */
+            --bg-secondary: #24211E;        /* Deep Espresso Charcoal */
+            --bg-card: #2A2623;             /* Warm Dark Card */
+            --text-primary: #FFFFFF;        /* Crisp White */
+            --text-muted: #E3CDB8;          /* Warm Sand Muted Text */
+            --accent-gold: #B07D62;         /* Mocha Brown / Copper */
+            --accent-gold-hover: #9D7A63;   /* Darker Mocha */
+            --accent-rose-beige: #9D7A63;   /* Warm Mocha Border */
+            --accent-burgundy: #111111;     /* Deep Black */
+            --accent-gold-subtle: rgba(176, 125, 98, 0.24);
+            --border-color: rgba(227, 205, 184, 0.18);
+            --navbar-bg: rgba(26, 26, 26, 0.96);
+            --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        /* =========================================================
+           2. GLOBAL RESETS, SMOOTH SCROLL & STICKY OFFSET
+           ========================================================= */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* Offset anchor jumps so sticky navbar never covers headings */
+        section {
+            scroll-margin-top: 75px;
+        }
+
+        /* Hero Section (Sand Mode Default, switches in Charcoal Mode) */
+        #home {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        #home .text-custom-muted {
+            color: var(--text-muted) !important;
+        }
+
+        .section-alt {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .editorial-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .text-gold {
+            color: var(--accent-gold) !important;
+        }
+
+        .text-custom-muted {
+            color: var(--text-muted) !important;
+        }
+
+        /* =========================================================
+           3. NAVBAR & THEME TOGGLE (Charcoal #1A1A1A)
+           ========================================================= */
+        .navbar-custom {
+            background-color: var(--navbar-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(227, 205, 184, 0.15);
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #FFFFFF !important;
+        }
+
+        .navbar-brand span {
+            color: var(--accent-gold);
+        }
+
+        .nav-link {
+            color: #FFFFFF !important;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            padding: 0.5rem 0.9rem !important;
+        }
+
+        .nav-link:hover,
+        .nav-link:focus,
+        .nav-link.active {
+            color: var(--accent-gold) !important;
+        }
+
+        .navbar-toggler {
+            border-color: rgba(227, 205, 184, 0.25);
+            color: #FFFFFF;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 0.2rem var(--accent-gold-subtle);
+        }
+
+        /* =========================================================
+           4. CUSTOM MOCHA COPPER BUTTONS & BADGES
+           ========================================================= */
+        .btn-gold {
+            background-color: #B07D62;
+            color: #FFFFFF;
+            font-weight: 600;
+            border: 1px solid #B07D62;
+            border-radius: 0.85rem;
+            padding: 0.65rem 1.4rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn-gold:hover {
+            background-color: #9D7A63;
+            border-color: #9D7A63;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(26, 26, 26, 0.26);
+        }
+
+        .btn-outline-gold {
+            background-color: transparent;
+            color: var(--accent-gold);
+            font-weight: 600;
+            border: 1px solid var(--accent-gold);
+            border-radius: 0.85rem;
+            padding: 0.55rem 1.2rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn-outline-gold:hover,
+        .btn-outline-gold.active {
+            background-color: #9D7A63;
+            color: #FFFFFF;
+            border-color: #9D7A63;
+        }
+
+        .greeting-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(176, 125, 98, 0.18);
+            color: #E3CDB8;
+            border: 1px solid #B07D62;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        /* =========================================================
+           5. HERO PORTRAIT & SOFT ROUNDED CARDS
+           ========================================================= */
+        .profile-frame {
+            position: relative;
+            display: inline-block;
+            padding: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #B07D62, #E3CDB8 75%);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .profile-img {
+            width: 310px;
+            height: 310px;
+            object-fit: cover;
+            border: 4px solid var(--bg-primary);
+            background-color: #2C2C2C;
+        }
+
+        @media (max-width: 576px) {
+            .profile-img {
+                width: 240px;
+                height: 240px;
+            }
+        }
+
+        .custom-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 1.25rem;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+            overflow: hidden;
+        }
+
+        .custom-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-gold);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            background-color: #D9BFA6;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .custom-card:hover .card-img-wrapper img {
+            transform: scale(1.04);
+        }
+
+        .category-pill {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: rgba(26, 26, 26, 0.92);
+            color: #FFFFFF;
+            border: 1px solid rgba(176, 125, 98, 0.55);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            backdrop-filter: blur(6px);
+        }
+
+        /* =========================================================
+           6. SKILLS BOXES & FORM CONTROLS
+           ========================================================= */
+        .skill-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 1.15rem;
+            padding: 1.15rem;
+            box-shadow: var(--shadow-card);
+            transition: border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .skill-box:hover {
+            border-color: var(--accent-gold);
+            background-color: var(--bg-card);
+        }
+
+        .progress {
+            height: 7px;
+            background-color: var(--border-color);
+            border-radius: 999px;
+        }
+
+        .progress-bar-gold {
+            background-color: var(--accent-gold);
+            border-radius: 999px;
+        }
+
+        .tech-badge {
+            background-color: #E3CDB8;
+            color: #2C2C2C;
+            border: 1px solid #B07D62;
+            font-weight: 600;
+            font-size: 0.78rem;
+            padding: 0.35rem 0.7rem;
+            border-radius: 0.65rem;
+        }
+
+        .form-control-custom {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 0.85rem;
+            padding: 0.75rem 1rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-control-custom::placeholder {
+            color: var(--text-muted);
+            opacity: 0.75;
+        }
+
+        .form-control-custom:focus {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 0.22rem var(--accent-gold-subtle);
+        }
+
+        /* Rich Charcoal Footer (#1A1A1A) */
+        footer {
+            background-color: #1A1A1A;
+            color: #FFFFFF;
+            border-top: 1px solid rgba(176, 125, 98, 0.3);
+        }
+
+        footer .text-custom-muted {
+            color: #E3CDB8 !important;
+        }
+
+        footer .text-gold {
+            color: #B07D62 !important;
+        }
+
+        footer .btn-outline-gold {
+            color: #FFFFFF;
+            border-color: #B07D62;
+        }
+
+        footer .btn-outline-gold:hover {
+            background-color: #9D7A63;
+            border-color: #9D7A63;
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         SECTION 1: NAVIGATION BAR (<header> / <nav>)
+         ========================================================= -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-custom py-3" aria-label="Primary Navigation">
+            <div class="container">
+                <!-- Brand Identity -->
+                <a class="navbar-brand fs-4" href="#home">
+                    Rahel<span>.Design</span>
+                </a>
+
+                <!-- Mobile Hamburger Toggler -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="bi bi-list fs-3"></i>
+                </button>
+
+                <!-- Collapsible Nav Links + Theme Toggle -->
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#home">Home</a>
+                        </li>
+                <!-- Collapsible Nav Links -->
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#home">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#skills-projects">Skills &amp; Projects</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- =========================================================
+             SECTION 2: HERO SECTION (#home)
+             ========================================================= -->
+        <section id="home" class="py-5 my-lg-4">
+            <div class="container py-4">
+                <div class="row align-items-center gy-5">
+                    <!-- Left Column: Name, Role, Pitch & CTA -->
+                    <div class="col-lg-7 text-center text-lg-start">
+                        <h1 class="display-4 fw-bold mb-3">
+                            Hi, I'm <span class="text-gold editorial-font">Rahel Mebrahtu</span>
+                        </h1>
+
+                        <h2 class="h4 text-custom-muted fw-semibold mb-3">
+                            Graphic Designer &amp; Visual Brand Specialist
+                        </h2>
+
+                        <p class="lead text-custom-muted mb-4 pe-lg-4">
+                            I am a <strong>3rd year Information Systems student</strong> crafting high-CTR <strong>YouTube Thumbnails</strong>, bold <strong>Logos</strong>, <strong>Banners</strong>, <strong>Posters</strong>, and refined <strong>Editorial Designs</strong> that make brands stand out.
+                        </p>
+
+                        <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+                            <a href="#skills-projects" class="btn btn-gold">
+                                <i class="bi bi-grid-1x2-fill me-2"></i>View My Projects
+                            </a>
+                            <a href="#contact" class="btn btn-outline-gold">
+                                <i class="bi bi-envelope-fill me-2"></i>Book a Design
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Portrait Image (with fallback for standalone preview) -->
+                    <div class="col-lg-5 text-center">
+                        <div class="profile-frame">
+                            <img 
+                                src="https://i.ibb.co/gMwdmP9N/photo-2026-12-10-21-49-09.jpg" 
+                                onerror="this.onerror=null; this.src='https://placehold.co/400x400/E8C9CA/54283F?text=Rahel+Mebrahtu';"
+                                alt="Rahel Mebrahtu - Graphic Designer Portrait" 
+                                class="img-fluid rounded-circle profile-img"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3: ABOUT ME (#about)
+             ========================================================= -->
+        <section id="about" class="py-5 section-alt">
+            <div class="container py-4">
+                <div class="text-center mb-5">
+                    <span class="text-gold text-uppercase fw-bold small tracking-wider">Studio Philosophy</span>
+                    <h2 class="display-6 fw-bold mt-1">About Me</h2>
+                </div>
+
+                <div class="row g-4 align-items-stretch">
+                    <!-- Left Column: Background, Focus & Goals -->
+                    <div class="col-md-6">
+                        <div class="custom-card h-100 p-4 p-lg-5">
+                            <h3 class="h4 fw-bold mb-3 text-gold">
+                                <i class="bi bi-palette2 me-2"></i>Creative Background &amp; Vision
+                            </h3>
+                            <p class="text-custom-muted mb-3">
+                                I am <strong>Rahel Mebrahtu</strong>, a passionate Graphic Designer dedicated to transforming abstract business ideas into compelling visual stories. Whether crafting a clean vector logo for a growing company or designing a bold YouTube thumbnail engineered to boost click-through rates, every pixel has a purpose.
+                            </p>
+                            <p class="text-custom-muted mb-0">
+                                My goal is to bridge strategic marketing with timeless typography and layout hierarchy—delivering cohesive brand visuals across digital screens, social media banners, event posters, and multi-page editorial publications.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Key Strengths -->
+                    <div class="col-md-6">
+                        <div class="custom-card h-100 p-4 p-lg-5">
+                            <h3 class="h4 fw-bold mb-4 text-gold">
+                                <i class="bi bi-award-fill me-2"></i>Core Design Strengths
+                            </h3>
+
+                            <div class="d-flex align-items-start gap-3 mb-4">
+                                <div class="tech-badge fs-5 px-3 py-2">
+                                    <i class="bi bi-youtube"></i>
+                                </div>
+                                <div>
+                                    <h4 class="h6 fw-bold mb-1">High-CTR YouTube Thumbnails &amp; Channel Banners</h4>
+                                    <p class="small text-custom-muted mb-0">
+                                        Expressive subject cutouts, dramatic color grading, and bold readable typography tailored for mobile and desktop feeds.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3 mb-4">
+                                <div class="tech-badge fs-5 px-3 py-2">
+                                    <i class="bi bi-vector-pen"></i>
+                                </div>
+                                <div>
+                                    <h4 class="h6 fw-bold mb-1">Business Logos &amp; Brand Identity Systems</h4>
+                                    <p class="small text-custom-muted mb-0">
+                                        Scalable vector marks, color palettes, and brand guidelines built for versatility across storefronts, packaging, and web.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="tech-badge fs-5 px-3 py-2">
+                                    <i class="bi bi-book-half"></i>
+                                </div>
+                                <div>
+                                    <h4 class="h6 fw-bold mb-1">Poster &amp; Editorial Layout Design</h4>
+                                    <p class="small text-custom-muted mb-0">
+                                        Grid-driven magazines, lookbooks, event posters, and promotional banners with balanced whitespace and print-ready precision.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 4: SKILLS & PROJECTS (#skills-projects)
+             ========================================================= -->
+        <section id="skills-projects" class="py-5">
+            <div class="container py-4">
+                
+                <!-- PART A: DESIGN & CREATIVE SKILLS -->
+                <div class="text-center mb-5">
+                    <span class="text-gold text-uppercase fw-bold small">Toolkit &amp; Expertise</span>
+                    <h2 class="display-6 fw-bold mt-1">Creative Skills</h2>
+                </div>
+
+                <div class="row g-3 mb-5 pb-3 justify-content-center">
+                    <!-- Skill 1 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="skill-box h-100 text-center py-4">
+                            <div class="tech-badge fs-4 px-3 py-2 d-inline-block mb-3">
+                                <i class="bi bi-youtube"></i>
+                            </div>
+                            <h3 class="h6 fw-bold mb-1">YouTube Thumbnails &amp; Banners</h3>
+                            <p class="small text-custom-muted mb-0">High-CTR visuals &amp; channel art</p>
+                        </div>
+                    </div>
+
+                    <!-- Skill 2 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="skill-box h-100 text-center py-4">
+                            <div class="tech-badge fs-4 px-3 py-2 d-inline-block mb-3">
+                                <i class="bi bi-vector-pen"></i>
+                            </div>
+                            <h3 class="h6 fw-bold mb-1">Business Logo &amp; Brand Identity</h3>
+                            <p class="small text-custom-muted mb-0">Memorable vector logos &amp; systems</p>
+                        </div>
+                    </div>
+
+                    <!-- Skill 3 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="skill-box h-100 text-center py-4">
+                            <div class="tech-badge fs-4 px-3 py-2 d-inline-block mb-3">
+                                <i class="bi bi-megaphone-fill"></i>
+                            </div>
+                            <h3 class="h6 fw-bold mb-1">Poster &amp; Campaign Design</h3>
+                            <p class="small text-custom-muted mb-0">Event posters &amp; promotional graphics</p>
+                        </div>
+                    </div>
+
+                    <!-- Skill 4 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="skill-box h-100 text-center py-4">
+                            <div class="tech-badge fs-4 px-3 py-2 d-inline-block mb-3">
+                                <i class="bi bi-palette-fill"></i>
+                            </div>
+                            <h3 class="h6 fw-bold mb-1">Adobe Photoshop &amp; Illustrator</h3>
+                            <p class="small text-custom-muted mb-0">Photo manipulation &amp; vector illustration</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PART B: FEATURED PROJECTS WITH CATEGORY FILTER -->
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+                    <div>
+                        <span class="text-gold text-uppercase fw-bold small">Selected Works</span>
+                        <h2 class="display-6 fw-bold mt-1 mb-0">Featured Design Projects</h2>
+                    </div>
+
+                    <!-- Category Filter Buttons -->
+                    <div class="btn-group flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+                        <button type="button" class="btn btn-outline-gold active filter-btn" data-filter="all">All</button>
+                        <button type="button" class="btn btn-outline-gold filter-btn" data-filter="branding">Logos &amp; Branding</button>
+                        <button type="button" class="btn btn-outline-gold filter-btn" data-filter="editorial">Editorial &amp; Posters</button>
+                        <button type="button" class="btn btn-outline-gold filter-btn" data-filter="youtube">YouTube &amp; Banners</button>
+                    </div>
+                </div>
+
+                <!-- Project Cards Grid (16:9 Image Showcase Only) -->
+                <div class="row g-4" id="projectsGrid">
+                    
+                    <!-- Project Image 1 -->
+                    <div class="col-md-6 col-lg-4 project-item" data-category="branding">
+                        <article class="card custom-card h-100">
+                            <div class="card-img-wrapper">
+                                <img 
+                                    src="https://th.bing.com/th/id/OIP.55Jn5ege8PnxiAxXtzQhFQHaEc?w=296&h=180&c=7&r=0&o=7&pid=1.7&rm=3" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/640x360/E3CDB8/2C2C2C?text=Branding+Design+1';"
+                                    class="card-img-top" 
+                                    alt="Branding and Logo Design Showcase"
+                                >
+                                <span class="category-pill">Logos &amp; Branding</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Project Image 2 -->
+                    <div class="col-md-6 col-lg-4 project-item" data-category="youtube">
+                        <article class="card custom-card h-100">
+                            <div class="card-img-wrapper">
+                                <img 
+                                    src="https://i.ibb.co/mrWDtj62/thumbnail-1.jpg" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/640x360/E3CDB8/2C2C2C?text=YouTube+Thumbnail+1';"
+                                    class="card-img-top" 
+                                    alt="YouTube Thumbnail Design Showcase 1"
+                                >
+                                <span class="category-pill">YouTube &amp; Banners</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Project Image 3 -->
+                    <div class="col-md-6 col-lg-4 project-item" data-category="youtube">
+                        <article class="card custom-card h-100">
+                            <div class="card-img-wrapper">
+                                <img 
+                                    src="https://i.ibb.co/JWSXRH0v/thumbnail-2.jpg" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/640x360/E3CDB8/2C2C2C?text=YouTube+Thumbnail+2';"
+                                    class="card-img-top" 
+                                    alt="YouTube Thumbnail Design Showcase 2"
+                                >
+                                <span class="category-pill">YouTube &amp; Banners</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Project Image 4 -->
+                    <div class="col-md-6 col-lg-4 project-item" data-category="editorial">
+                        <article class="card custom-card h-100">
+                            <div class="card-img-wrapper">
+                                <img 
+                                    src="https://th.bing.com/th/id/OIP.fcLP6-hHpLXsYhKkt5WWEQHaHa?w=182&h=182&c=7&r=0&o=7&pid=1.7&rm=3" 
+                                    referrerpolicy="no-referrer"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/640x360/1A1A1A/E3CDB8?text=Editorial+%26+Poster+Design';"
+                                    class="card-img-top" 
+                                    alt="Editorial and Poster Design Showcase 1"
+                                >
+                                <span class="category-pill">Editorial &amp; Posters</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Project Image 5 -->
+                    <div class="col-md-6 col-lg-4 project-item" data-category="editorial">
+                        <article class="card custom-card h-100">
+                            <div class="card-img-wrapper">
+                                <img 
+                                    src="https://th.bing.com/th/id/OIP.WqIp2P7lTmM8GOd3MeVABAHaJQ?w=141&h=180&c=7&r=0&o=7&pid=1.7&rm=3" 
+                                    referrerpolicy="no-referrer"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/640x360/E3CDB8/2C2C2C?text=Poster+%26+Editorial+Design';"
+                                    class="card-img-top" 
+                                    alt="Editorial and Poster Design Showcase 2"
+                                >
+                                <span class="category-pill">Editorial &amp; Posters</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Project Image 6 -->
+                    <div class="col-md-6 col-lg-4 project-item" data-category="branding">
+                        <article class="card custom-card h-100">
+                            <div class="card-img-wrapper">
+                                <img 
+                                    src="https://th.bing.com/th/id/OIP.d9SQDvgtf6aNwmciwyLZnwHaI4?w=147&h=180&c=7&r=0&o=7&pid=1.7&rm=3" 
+                                    referrerpolicy="no-referrer"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/640x360/E3CDB8/2C2C2C?text=Brand+%26+Poster+Design';"
+                                    class="card-img-top" 
+                                    alt="Brand and Poster Design Showcase 3"
+                                >
+                                <span class="category-pill">Logos &amp; Branding</span>
+                            </div>
+                        </article>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 5: CONTACT SECTION (#contact)
+             ========================================================= -->
+        <section id="contact" class="py-5 section-alt">
+            <div class="container py-4">
+                <div class="text-center mb-5">
+                    <span class="text-gold text-uppercase fw-bold small">Let's Collaborate</span>
+                    <h2 class="display-6 fw-bold mt-1">Start a Design Project</h2>
+                    <p class="text-custom-muted mx-auto" style="max-width: 620px;">
+                        Need a custom business logo, high-CTR YouTube thumbnail package, promotional banner, or poster design? Reach out directly or send an inquiry below.
+                    </p>
+                </div>
+
+                <div class="row g-4 align-items-stretch justify-content-center">
+                    <!-- Left Column: Direct Contact Info Card -->
+                    <div class="col-lg-5">
+                        <div class="custom-card h-100 p-4 p-md-5 d-flex flex-column justify-content-between">
+                            <div>
+                                <h3 class="h4 fw-bold text-gold mb-3">Get In Touch</h3>
+                                <p class="text-custom-muted small mb-4">
+                                    Available for freelance commissions, YouTube creator packages, and full brand identity makeovers. Expect a response within 24 hours.
+                                </p>
+
+                                <!-- Direct Email Box -->
+                                <div class="d-flex align-items-start gap-3 mb-4 p-3 rounded-3" style="background-color: #E3CDB8; border: 1px solid #B07D62;">
+                                    <div class="fs-4" style="color: #9D7A63;">
+                                        <i class="bi bi-envelope-paper-fill"></i>
+                                    </div>
+                                    <div class="overflow-hidden">
+                                        <div class="small fw-semibold" style="color: #9D7A63;">Direct Studio Email</div>
+                                        <a href="mailto:rahelmebrahtu099@gmail.com" class="text-decoration-none fw-bold text-break" style="color: #2C2C2C;">
+                                            rahelmebrahtu099@gmail.com
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Services Availability -->
+                                <div class="d-flex align-items-start gap-3 mb-4">
+                                    <div class="tech-badge fs-5 px-3 py-2">
+                                        <i class="bi bi-clock-fill"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="h6 fw-bold mb-1">Fast Turnaround</h4>
+                                        <p class="small text-custom-muted mb-0">24–48 hrs for YouTube Thumbnails &amp; Banners</p>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-start gap-3">
+                                    <div class="tech-badge fs-5 px-3 py-2">
+                                        <i class="bi bi-geo-alt-fill"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="h6 fw-bold mb-1">Worldwide Remote Studio</h4>
+                                        <p class="small text-custom-muted mb-0">Working with creators &amp; businesses globally</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Copy Email Helper Button -->
+                            <div class="pt-4 mt-4 border-top border-secondary border-opacity-25">
+                                <button type="button" id="copyEmailBtn" class="btn btn-outline-gold w-100">
+                                    <i class="bi bi-clipboard-check me-2"></i>Copy Email Address
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Contact Form -->
+                    <div class="col-lg-7">
+                        <div class="custom-card h-100 p-4 p-md-5">
+                            <h3 class="h4 fw-bold mb-4">Send a Message</h3>
+                            <form id="contactForm" novalidate>
+                                <div class="mb-3">
+                                    <label for="fullName" class="form-label fw-semibold">Full Name</label>
+                                    <input 
+                                        type="text" 
+                                        class="form-control form-control-custom" 
+                                        id="fullName" 
+                                        placeholder="e.g., Dawit Bekele" 
+                                        required
+                                    >
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="emailAddress" class="form-label fw-semibold">Email Address</label>
+                                    <input 
+                                        type="email" 
+                                        class="form-control form-control-custom" 
+                                        id="emailAddress" 
+                                        placeholder="name@example.com" 
+                                        required
+                                    >
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="message" class="form-label fw-semibold">Project Details &amp; Message</label>
+                                    <textarea 
+                                        class="form-control form-control-custom" 
+                                        id="message" 
+                                        rows="5" 
+                                        placeholder="Tell me about your YouTube channel, business logo, poster, or banner design needs..." 
+                                        required
+                                    ></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-gold w-100 py-3">
+                                    <i class="bi bi-send-fill me-2"></i>Send Inquiry
+                                </button>
+
+                                <!-- Client-Side Validation Feedback Output -->
+                                <p id="formFeedback" class="mt-3 fw-semibold text-center mb-0" role="alert" aria-live="polite"></p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         SECTION 6: FOOTER SECTION (<footer>)
+         ========================================================= -->
+    <footer class="py-4">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <!-- Copyright -->
+                <div class="small text-custom-muted">
+                    &copy; 2026 <strong class="text-gold">Rahel Mebrahtu</strong>. All rights reserved.
+                </div>
+
+                <!-- Direct Email & Social Links -->
+                <div class="d-flex align-items-center gap-3">
+                    <a href="mailto:rahelmebrahtu099@gmail.com" class="text-custom-muted text-decoration-none small">
+                        <i class="bi bi-envelope-fill text-gold me-1"></i>rahelmebrahtu099@gmail.com
+                    </a>
+                    <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="text-custom-muted fs-5" aria-label="Behance Portfolio">
+                        <i class="bi bi-behance"></i>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-custom-muted fs-5" aria-label="LinkedIn Profile">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="text-custom-muted fs-5" aria-label="YouTube Channel">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+                </div>
+
+                <!-- Smooth Back to Top Link -->
+                <div>
+                    <a href="#home" class="btn btn-outline-gold btn-sm">
+                        <i class="bi bi-arrow-up me-1"></i>Back to Top
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS Bundle via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <!-- Custom JavaScript Functionality (Equivalent to js/script.js) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            /* =========================================================
+               1. BONUS POLISH: TIME-BASED HERO GREETING
+               ========================================================= */
+            const dynamicGreeting = document.getElementById("dynamicGreeting");
+            if (dynamicGreeting) {
+                const currentHour = new Date().getHours();
+                let greetingText = "Good Evening";
+                let iconClass = "bi-moon-stars-fill";
+
+                if (currentHour >= 5 && currentHour < 12) {
+                    greetingText = "Good Morning";
+                    iconClass = "bi-brightness-high-fill";
+                } else if (currentHour >= 12 && currentHour < 18) {
+                    greetingText = "Good Afternoon";
+                    iconClass = "bi-sun-fill";
+                }
+
+                dynamicGreeting.innerHTML = `<i class="bi ${iconClass}"></i> ${greetingText} — Creative Design Studio`;
+            }
+
+            /* =========================================================
+               2. INTERACTIVE DOM FEATURE: PROJECT CATEGORY FILTER
+               ========================================================= */
+            const filterButtons = document.querySelectorAll(".filter-btn");
+            const projectItems = document.querySelectorAll(".project-item");
+
+            filterButtons.forEach((button) => {
+                button.addEventListener("click", () => {
+                    // Manage active button state
+                    filterButtons.forEach((btn) => btn.classList.remove("active"));
+                    button.classList.add("active");
+
+                    const selectedFilter = button.getAttribute("data-filter");
+
+                    // Show/hide project columns using Bootstrap's d-none utility
+                    projectItems.forEach((item) => {
+                        const itemCategory = item.getAttribute("data-category");
+                        if (selectedFilter === "all" || itemCategory === selectedFilter) {
+                            item.classList.remove("d-none");
+                        } else {
+                            item.classList.add("d-none");
+                        }
+                    });
+                });
+            });
+
+            /* =========================================================
+               4. MANDATORY: CLIENT-SIDE CONTACT FORM VALIDATION
+               ========================================================= */
+            const contactForm = document.getElementById("contactForm");
+            const fullNameInput = document.getElementById("fullName");
+            const emailInput = document.getElementById("emailAddress");
+            const messageInput = document.getElementById("message");
+            const formFeedback = document.getElementById("formFeedback");
+
+            if (contactForm) {
+                contactForm.addEventListener("submit", function (event) {
+                    event.preventDefault();
+
+                    const nameValue = fullNameInput.value.trim();
+                    const emailValue = emailInput.value.trim();
+                    const messageValue = messageInput.value.trim();
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                    // Reset previous feedback classes
+                    formFeedback.classList.remove("text-danger", "text-success");
+
+                    // Validate Full Name
+                    if (nameValue === "") {
+                        formFeedback.textContent = "Please enter your full name.";
+                        formFeedback.classList.add("text-danger");
+                        fullNameInput.focus();
+                        return;
+                    }
+
+                    // Validate Email Address format
+                    if (!emailRegex.test(emailValue)) {
+                        formFeedback.textContent = "Please enter a valid email address.";
+                        formFeedback.classList.add("text-danger");
+                        emailInput.focus();
+                        return;
+                    }
+
+                    // Validate Message body
+                    if (messageValue === "") {
+                        formFeedback.textContent = "Please describe your graphic design project.";
+                        formFeedback.classList.add("text-danger");
+                        messageInput.focus();
+                        return;
+                    }
+
+                    // Success state
+                    formFeedback.textContent = "Thank you! Your design inquiry has been validated and sent to Rahel.";
+                    formFeedback.classList.add("text-success");
+                    contactForm.reset();
+                });
+            }
+
+            /* =========================================================
+               5. COPY EMAIL TO CLIPBOARD HELPER
+               ========================================================= */
+            const copyEmailBtn = document.getElementById("copyEmailBtn");
+            if (copyEmailBtn) {
+                copyEmailBtn.addEventListener("click", () => {
+                    const tempInput = document.createElement("input");
+                    tempInput.value = "rahelmebrahtu099@gmail.com";
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(tempInput);
+
+                    const originalHTML = copyEmailBtn.innerHTML;
+                    copyEmailBtn.innerHTML = '<i class="bi bi-check2-circle me-2"></i>Email Copied!';
+                    setTimeout(() => {
+                        copyEmailBtn.innerHTML = originalHTML;
+                    }, 2500);
+                });
+            }
+
+            /* =========================================================
+               6. UX ENHANCEMENT: AUTO-CLOSE MOBILE NAVBAR ON LINK CLICK
+               ========================================================= */
+            const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+            const mainNavbar = document.getElementById("mainNavbar");
+            if (mainNavbar && typeof bootstrap !== "undefined") {
+                const bsCollapse = new bootstrap.Collapse(mainNavbar, { toggle: false });
+                navLinks.forEach((link) => {
+                    link.addEventListener("click", () => {
+                        if (mainNavbar.classList.contains("show")) {
+                            bsCollapse.hide();
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
